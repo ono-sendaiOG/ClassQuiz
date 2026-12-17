@@ -15,7 +15,7 @@ services:
       - api
     environment:
       REDIS_URL: redis://redis:6379/0?decode_responses=True
-      API_URL: http://api:8000
+      API_URL: http://api:9000
   api:
     image: ghcr.io/mawoka-myblock/classquiz-backend:master
     restart: &restart always
@@ -95,7 +95,7 @@ services:
     image: ghcr.io/mawoka-myblock/classquiz-caddy:master
     restart: always
     ports:
-      - "8000:8080" # The 8000 can be changed.
+      - "9000:9000" # The 8000 can be changed.
   meilisearch:
     image: getmeili/meilisearch:v0.28.0
     restart: always
