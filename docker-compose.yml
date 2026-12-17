@@ -37,10 +37,10 @@ services:
 
       # --- MAIL CONFIG ---
       MAIL_PORT: "587"
-      MAIL_ADDRESS: "email@email@email.email"
-      MAIL_PASSWORD: "PASSWORT"
-      MAIL_USERNAME: "email@email@email.email"
-      MAIL_SERVER: "smtp.email.email"
+      MAIL_ADDRESS: {MAIL_ADDRESS}
+      MAIL_PASSWORD: {MAIL_PASSWORD}
+      MAIL_USERNAME: {MAIL_USERNAME}
+      MAIL_SERVER: {MAIL_SERVER}
       SKIP_EMAIL_VERIFICATION: "True" # Does the user have to confirm its email by clicking a link?
 
       # --- EXTERNAL API CONFIG ---
