@@ -6,7 +6,7 @@
 # pull the Node.js Docker image
 FROM node:24-trixie AS builder
 ENV CI=true
-ENV API_URL=https://mawoka.eu
+ENV API_URL=${API_URL}
 #Ah, I've noticed that!!!
 ENV REDIS_URL=redis://localhost:6379
 # This Mapbox-token is restricted to the following urls: classquiz.de, classquiz.mawoka.eu, test.com
