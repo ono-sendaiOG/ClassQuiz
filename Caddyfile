@@ -5,11 +5,23 @@
 #* {
 :8080 {
 	#	tls /home/mawoka/certs/cert.pem /home/mawoka/certs/key.pem
-	reverse_proxy /* localhost:3000
-	reverse_proxy /api* localhost:8000
-	reverse_proxy /rapidoc* localhost:8000
-	reverse_proxy /openapi.json localhost:8000
-	reverse_proxy /socket.io* localhost:8000
+	#reverse_proxy /* localhost:3000
+	#reverse_proxy /api* localhost:8000
+	#reverse_proxy /rapidoc* localhost:8000
+	#reverse_proxy /openapi.json localhost:8000
+	#reverse_proxy /socket.io* localhost:8000
+
+	@api path /api/*
+    reverse_proxy @api api:8000
+
+    @openapi path /openapi.json
+    reverse_proxy @openapi api:8000
+
+    @socketio path /socket.io/*
+    reverse_proxy @socketio api:8000
+
+    reverse_proxy frontend:3000
+
 }
 
 192.168.100.127:8081 {
